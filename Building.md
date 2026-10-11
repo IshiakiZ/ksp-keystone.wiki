@@ -3,7 +3,8 @@
 `./build.sh` builds Keystone and installs it into the game; `./build.sh check` only compiles; `./build.sh dist`
 builds into `GameData/` here without touching the game; `./build.sh shaders` packs the lens shader again after
 `tools/shaderpack/lens.glsl` has been changed. It needs the .NET SDK and a copy of the game (`KSP_DIR=/path` if
-it is not where Steam puts it). `KeystoneTUFX.dll` is built only where the TUFX mod is installed in that game.
+it is not where Steam puts it). `KeystoneTUFX.dll` is built only where the TUFX mod is installed in that game,
+and `KeystoneHarmony.dll` only where the Harmony mod is.
 
 This repository is made from a workspace that holds several mods side by side; changes arrive here from there.
 

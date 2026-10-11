@@ -13,14 +13,19 @@ just finished: once at half size for what is out of focus, once for everything e
 
 * **Mac and Linux** (OpenGL): the shader ships with Keystone as `PluginData/lens.bundle`. Made and tried
   on a Mac; not tried on Linux.
-* **Windows** (Direct3D 11): that shader cannot be used, and one built for Direct3D does not ship yet
-  (it has to be built in the Unity editor; Keystone looks for it as `PluginData/lens-windows.bundle`).
-  Until then `Lens.Best` is TUFX's post-processing where the TUFX mod is installed, by way of
-  `KeystoneTUFX.dll` in this folder (the game loads it only where TUFX is; where TUFX is not, the game's
-  log has a line saying it was left out, which is as it should be), and nothing otherwise. A mod should
-  say so to the player when `Lens.Best` is null: `Lens.WhyNot` has the words. With `-force-glcore` the game
-  runs on OpenGL on Windows too and the lens should work as on a Mac. **Nothing here has been run on
-  Windows.**
+* **Windows** (Direct3D 11): that shader cannot be used there; the same shader, turned into HLSL and
+  compiled with Windows' own compiler without the Unity editor (`tools/unityshaders/windows.py`), ships as
+  `PluginData/lens-windows.bundle`, and Keystone uses it wherever the game is not on OpenGL. Tried on
+  Windows 11 (KSP 1.12.5, Direct3D 11, 2026-10-09) through Cinema Camera: the log said `has a lens of its
+  own (built for Direct3D11, from lens-windows.bundle)`, the picture stayed the right way up, the colours
+  parted towards the corners, and with the focus at half a metre the whole scene went smoothly out of
+  focus while the game's interface stayed sharp. Not tried there: the smear of what moves, grain, the
+  bend of a wide lens. Its OpenGL lens was used with `-force-glcore`, and with `lens-windows.bundle` taken
+  out TUFX's (2026-10-10). Where `lens-windows.bundle` is missing (an older Keystone),
+  `Lens.Best` is TUFX's post-processing where the TUFX mod is installed, by way of `KeystoneTUFX.dll` in
+  this folder (the game loads it only where TUFX is; where TUFX is not, the game's log has a line saying it
+  was left out, which is as it should be), and nothing otherwise. A mod should say so to the player when
+  `Lens.Best` is null: `Lens.WhyNot` has the words.
 
 The game's log says which it is: `[Keystone] has a lens of its own`, or `no lens of its own:` and why.
 

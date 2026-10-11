@@ -1,0 +1,77 @@
+# What each mod costs
+
+The window's page **What each mod costs** (at the foot of the list of mods) shows how much of each frame
+every mod takes on the game's main thread, and what each loaded from its folder. Asked for as: "be able to
+see data about how much processing power, and other data about how much mods are using. And not just
+Keystone mods, but other mods too."
+
+## How the time is measured
+
+The game itself has no way of saying which mod spent a frame's time: Unity's own timers (its profiler and
+its samplers) are only there in a development build of a game, and the game is not one. So the time is
+taken the way a profiler for mods takes it: every method of every mod that the game or Unity calls from
+outside the mod is wrapped, while measuring is switched on, in a stopwatch.
+
+* What is wrapped: each mod's Unity messages (`Update`, `LateUpdate`, `FixedUpdate`, `OnGUI`, and the
+  cameras' `OnPreCull`, `OnPreRender`, `OnPostRender`, `OnRenderImage` and the rest), part and vessel
+  modules' `OnUpdate`, `OnFixedUpdate` and `OnLateUpdate`, its coroutines, whatever it has hung on Unity's
+  camera events or on another mod's events, and the patches it has put into the game with Harmony.
+* Whose time it is: a stack of what is running. When a wrapped method of one mod begins inside another
+  mod's, the outer one's clock stops until the inner one ends: each mod is charged with its own work only.
+* What one wrapped call costs is measured when measuring begins (a method that does nothing, timed bare and
+  wrapped, forty thousand times each); the part of it that falls inside the stopwatch is taken off each
+  mod's figure, and the whole of it, times the calls a frame, is shown as what the measuring itself costs.
+* Figures are averages over the last three seconds (180 frames), with the worst single frame.
+
+The wrapping is done with the Harmony mod, by Keystone's companion `KeystoneHarmony.dll`, which the game
+loads only where Harmony (HarmonyKSP) is installed: Keystone itself never needs Harmony, and the page says
+so where it is missing. Nothing is wrapped until the player switches measuring on, and switching it off,
+or closing the window, takes every wrapper away again.
+
+## What it leaves out
+
+* **Other threads.** Only the main thread is timed. A mod that does its heavy work on threads of its own
+  (Volumetric Explosions works its smoke out on one, and in a library of C) shows only what it does on the
+  main thread. Calls of wrapped methods that come on other threads are counted, not timed.
+* **The graphics card.** What a mod's shaders cost the graphics card cannot be told from the processor.
+* **Work done for a mod by the game.** Physics for a mod's parts, drawing its models: the game's.
+* **Work of a mod called from inside the game's own code** by some route other than the ones above (a
+  method of a mod's part module that the game calls directly, say) is counted to whoever called the game.
+* **Memory a mod makes for itself** while it runs: textures, buffers, lists. Where the runtime can say how
+  much each thread has made, the page shows managed memory made a frame per mod; the game's runtime (Mono,
+  in Unity 2019.4) cannot, so the page shows only the managed memory in use by everything together.
+
+## What each mod loaded
+
+Under the times, with nothing switched on: what each mod loaded through the game from its own folder
+(pictures, models, sounds), counted from the game's own database, with the memory Unity says each takes
+(Unity answers that question in the game even though its profiler is not there); where it gives no answer,
+an estimate from the thing's size and form.
+
+## How far it was checked
+
+On a Mac, in the development build, with the test rocket on the launch pad and the window open
+(2026-10-09):
+
+* What the game offers without wrapping anything: Unity's samplers exist but read nought (the game is not a
+  development build and has no profiler), and the runtime has no count of memory made per thread. So the
+  stopwatches are the only way, and memory made per mod is not shown.
+* Setting it up: 393 methods of 20 mods wrapped (two or three could not be), in 0.6 to 1.1 seconds, during
+  which the game holds still.
+* Against something known: Keystone was made busy on purpose for 2.00 ms of every frame; its figure rose
+  from 0.10 to 2.09 ms. Busy for 5.00 ms, it read 5.09. Both within a few hundredths of a millisecond.
+* What the measuring costs: one wrapped call, timed bare and wrapped forty thousand times, costs 0.04 to
+  0.06 microseconds more; on the pad about 220 wrapped calls are made a frame, about 0.01 ms in all. To
+  check that against the frame itself, 2000 idle components were added (2000 more wrapped calls a frame):
+  the frame took no longer with them wrapped (16.6 ms) than unwrapped (17.5 ms). Frames timed with
+  measuring on and off differ by no more than the scene's own wander from one five-second stretch to the
+  next (16.5 to 20.5 ms with nothing changed), so the frame rate shows no cost that can be told apart.
+* What it found on the pad, for the record: Natural Light 1.2 to 1.3 ms a frame, Scatterer 0.34, Smooth
+  Portraits 0.35, TUFX 0.31, Kerbal Skins 0.24, EVE 0.14 to 0.19, Keystone 0.09 (with its window open),
+  AI Bridge 0.05 to 0.10, Volumetric Explosions 0.03 (its main thread only: no explosion going), Waterfall
+  0.04, Engine Flames 0.02 to 0.04; everything else under 0.01. All the mods together: about 2.9 ms of a
+  16.6 ms frame.
+
+Not checked: Windows and Linux; a scene with many part modules of mods (a big craft with Waterfall on every
+engine); the measuring left on through a scene change (it stops when the window closes, and scene changes
+are made with the window shut).
