@@ -3,6 +3,7 @@
 The base that a family of small Kerbal Space Program 1 mods stands on. The short version is on the
 repository's front page.
 
+* [The long description](The-long-description): everything the front page said before it was cut short, and what was tried on each system
 * [For players](For-players): the window and its list of every mod installed, keys, looking for newer
   versions, and where settings are kept
 * [What each mod costs](What-each-mod-costs): how the costs page measures, and what it leaves out
