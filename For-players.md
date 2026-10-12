@@ -4,6 +4,9 @@
   every mod that uses it.
 * **The window** opens from the keystone button on the game's toolbar, or with the modifier key and K
   (Option-K on a Mac, Alt-K elsewhere), in every scene. The key can be changed on Keystone's own page.
+  Drag it by its top edge. While the pointer is over it, a click or the wheel is the window's and does not
+  reach the game under it. (Until 0.7.2 the window blinked for as long as it was dragged, and a turn of the
+  wheel over it zoomed the camera as well as scrolling the list: both put right, and tried with the pointer.)
 
 ## The list of mods
 
