@@ -7,6 +7,10 @@
   Drag it by its top edge. While the pointer is over it, a click or the wheel is the window's and does not
   reach the game under it. (Until 0.7.2 the window blinked for as long as it was dragged, and a turn of the
   wheel over it zoomed the camera as well as scrolling the list: both put right, and tried with the pointer.)
+* **Its size** (since 0.9.0): the three grey lines in its lower right corner are a grip. Drag them to make the window
+  wider (380 to 960 points, and never past the screen's edge) and its list or page taller. Where it is and how large is
+  kept in `GameData/Keystone/PluginData/window.cfg` when you let go, and the window opens so the next time; delete that
+  file for the size it comes with.
 
 ## The list of mods
 
@@ -15,13 +19,17 @@ The window opens on a list of every mod installed in the game.
 * **First, the mods with settings here** (Keystone's own family). Each has a switch at its left: it is the
   mod's own on/off setting, the same one as on its page, so a mod switched off here is off everywhere. The
   line under its name says how it is doing, or whether its settings are as installed or how many you have
-  changed.
+  changed. **Errors** (since 0.9.0): when a mod's own code logs an error or throws one while the game runs, its row says
+  so in red after its version ("an error", "3 errors"), and its hint (hold the pointer over the row) gives the first line
+  of the last one; the whole of each is in `KSP.log`. An error is a mod's when its stack passes through that mod's code
+  first, or, for the many errors the game logs without a stack, when its line begins with the mod's name in brackets, as
+  every mod of the family writes its own ("[Natural Light] ..."). The count starts again with each run of the game.
 * **Then every other mod in GameData**, Keystone itself included. For each: its name and version, and the
   line its makers describe it with. Marks after the version: `library` (something other mods are built on),
   `needs ...` (something it depends on is not installed), `did not load` (its library is in GameData but the
   game did not load it: `KSP.log` says why), `made for KSP ...` (its own files say it was made for other
   versions of the game; that is a warning, not a fault), and, if you allow looking online, `newer: ...`.
-* **Search** with the box at the top (names, makers, descriptions, folders), or show only the mods **with
+* **Search** with the box at the top (names, makers, descriptions, folders, and every setting of Keystone's mods by its name or what it says when pointed at: "shadow" finds the settings that have to do with shadows, and the list shows which), or show only the mods **with
   settings**. The line under the box is the game itself and its expansions.
 * **Click a mod for its page.** For the mods with settings, their settings: hold the pointer over one to
   read what it does at the foot of the window; drag a slider or type a number; click a colour to choose one
@@ -62,9 +70,31 @@ says so. [How it is measured, and what it leaves out](What-each-mod-costs).
 Under that, with nothing switched on: what each mod loaded through the game from its folder (pictures,
 models, sounds) and roughly how much memory that takes.
 
+## Keys
+
+Beside **What each mod costs**: **Keys** (since 0.9.0), a page of every key the mods of the family use: the key, what it
+does and whose it is. A key that is also another mod's, or one of the game's own (as you have them in the game's settings,
+both the main and the second binding of every control), is marked with whose it also is, and the line under the list says
+how many such there are. Click a key to go to its mod's page, where it can be changed. (Each mod's page already warned of a
+key the same as another mod's; it now warns of one the same as the game's too.)
+
 ## Settings
 
 Kept in `GameData/Keystone/PluginData/<mod>.cfg`, written a second after you change something; Keystone's
 own (its key, looking online) in `Keystone.cfg`. Deleting a file there puts that mod back as installed.
 (They are kept in `PluginData` because the game does not read that folder as part of its own data, so
 saving a setting never makes it, or ModuleManager, rebuild anything at the next start.)
+
+## Every mod at once
+
+On Keystone's own page (the last in the list): **Set for speed** sets each mod's dearest settings to what costs least for
+what is lost (the clouds drawn less finely, the sun's shafts off, the seaweed off, rocket smoke not hanging as long; each
+mod's page shows what changed, and its Defaults button puts that mod alone back), and **All as installed** puts every mod's
+settings back as they come (Keystone's own key and online switch are left as they are).
+
+**Sets of settings** (since 0.9.0), on the same page: type a name and **Keep as a set**, and every mod's settings as they
+are now are written to `GameData/Keystone/PluginData/Sets/<name>.cfg`. Each set kept is listed with a **Put back** button,
+which sets every mod as the set has it (a mod the set does not have, or a setting it does not name, is left as it is; keys
+are never in a set, being this computer's). To try a look and come back to your own, keep yours first. A set file can be
+given to someone else: put in their `Sets` folder, it shows in their list within a few seconds. A mod's row, while a newer version
+of it is out, also says in its hint what is new in it.

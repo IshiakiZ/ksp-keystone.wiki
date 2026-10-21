@@ -38,8 +38,14 @@ or closing the window, takes every wrapper away again.
 * **Work of a mod called from inside the game's own code** by some route other than the ones above (a
   method of a mod's part module that the game calls directly, say) is counted to whoever called the game.
 * **Memory a mod makes for itself** while it runs: textures, buffers, lists. Where the runtime can say how
-  much each thread has made, the page shows managed memory made a frame per mod; the game's runtime (Mono,
-  in Unity 2019.4) cannot, so the page shows only the managed memory in use by everything together.
+  much each thread has made, the page shows managed memory made a frame per mod. The game's runtime (Mono,
+  in Unity 2019.4) cannot; since 0.9.0 the page counts it roughly instead, from how much the heap grows
+  while each mod's methods run (as the game's own meter does): the heap grows a block at a time, so a call is
+  charged a block now and then and most calls nothing, which over the window's frames adds up fairly for a mod
+  that makes much and is rough for one that makes little; what a collection gives back is left out. At the pad
+  (2026-10-18) the mods measured made some 12 KB a frame of the 79 the heap grew by: Scatterer 7, Natural Weather
+  2.8, Natural Ocean 1.2. (The collector itself is incremental in KSP 1.12.5: it ends a collection inside an
+  ordinary frame, about 10 ms longer than the rest, every dozen seconds.)
 
 ## What each mod loaded
 
@@ -75,3 +81,15 @@ On a Mac, in the development build, with the test rocket on the launch pad and t
 Not checked: Windows and Linux; a scene with many part modules of mods (a big craft with Waterfall on every
 engine); the measuring left on through a scene change (it stops when the window closes, and scene changes
 are made with the window shut).
+
+## Keystone's own (2026-10-18)
+
+Timed with a stopwatch inside Keystone (the development build's `Host.Own`), at the pad with the test rocket, Natural Light
+asking for its look every frame (Mac, OpenGL): with the window shut, 40 to 50 µs a frame, its update 10 µs and the film's
+work 30 to 40 µs; open on the list or the keys, the window's drawing 30 µs more (called twice a frame, laying out and
+painting). Since 0.9.0 the window is drawn from a component of its own, switched on only while the window is open: shut,
+nothing of it is called at all (before, the game called a shut window for every event of its interface, to say it had
+nothing to draw, which Unity's work for each component that draws comes with). And the film, through TUFX, is given a
+look only when it changes (the same asked for every frame: given 3 times in 178 frames at the pad), the game's main
+camera and the list of cameras looked for once a second and twice a second rather than every frame. Still unexplained:
+some 30 µs of the film's step in a frame where it gives nothing (to be looked into).
