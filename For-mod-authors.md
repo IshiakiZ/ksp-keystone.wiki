@@ -49,12 +49,22 @@ two settings share is marked on both pages. Saved as `modifier+K`, `K` or `None`
 The number after `"Keystone"` in the dependency is the least version the mod can do with: `0, 1` for the
 window and the settings, `0, 2` for the lens, `0, 3` for boxes that can be typed in and the gradient,
 `0, 4` for the film, `0, 5` for what engines burn and where their nozzles are, `0, 6` for `Status`, `Switch`,
-`Changes` and `Hotkey`, `0, 7` for the weather, `0, 9` for `Motion` and `Readback`, `0, 10` for `Sounds`. A mod built against an older Keystone loads on a newer one unchanged.
+`Changes` and `Hotkey`, `0, 7` for the weather, `0, 9` for `Motion` and `Readback`, `0, 10` for `Sounds`, `0, 11` for
+`Advanced` and `Simple`. A mod built against an older Keystone loads on a newer one unchanged. To use something newer
+than your dependency asks for, call it from a method of its own, not inlined, inside a `try`: on an older Keystone that
+call alone fails, and the rest goes on.
+
+```csharp
+static void Fine(Mod page, bool fine) { try { if (fine) Advanced(page); else Simple(page); } catch (Exception) { } }
+[MethodImpl(MethodImplOptions.NoInlining)] static void Advanced(Mod page) => page.Advanced();
+[MethodImpl(MethodImplOptions.NoInlining)] static void Simple(Mod page) => page.Simple();
+```
 
 | | |
 | --- | --- |
 | `Kit.Register(name, version, about)` | a mod says it is here; gives back its `Mod` |
 | `mod.Toggle / Slider / Choice / Tint / Hotkey / Heading` | a setting on its page |
+| `mod.Advanced()`, `mod.Simple()` | (0.11.0) the settings added after `Advanced()` are fine details, shown on the page only in its Advanced view, until `Simple()`. Put each just after the setting it refines. Every setting is kept, put in a set and shared in a code alike |
 | `mod.Panel = () => { ... }` | more for the page, drawn by the mod itself with the game's `GUILayout` |
 | `mod.Status`, `mod.Switch`, `mod.Changes` | its line and its switch in the list of mods; how many settings the player has changed |
 | `mod.Kept(key)`, `mod.Keep(key, text)` | other text worth keeping in the same file (a list the mod draws itself) |

@@ -98,3 +98,35 @@ which sets every mod as the set has it (a mod the set does not have, or a settin
 are never in a set, being this computer's). To try a look and come back to your own, keep yours first. A set file can be
 given to someone else: put in their `Sets` folder, it shows in their list within a few seconds. A mod's row, while a newer version
 of it is out, also says in its hint what is new in it.
+
+## Simple and Advanced (0.11.0)
+
+A mod with fine details among its settings has two views at the head of its page: **Simple**, the settings most worth
+knowing (as installed), and **Advanced**, every one, down to the finest details, each under the setting it refines. In
+Simple a line at the foot of the settings says how many more there are. The choice is the same for every mod's page, and
+kept; Keystone's own page has it as "Show every setting". Searching finds a fine detail in either view. (Natural Weather
+0.7.0 is the first with fine details: how much rain gathers on the camera's glass, how big the drops on it are, how fast it
+dries, how many raindrops and flakes fall, and more.)
+
+## Sharing your settings (0.11.0)
+
+On Keystone's own page, under the sets: **Copy a code** makes a code of every mod's settings as they are now (a line of
+letters beginning `KS1`, a few hundred long) and copies it, to paste into a message, a forum post or wherever you like. It
+holds each mod you have installed, its version, its GitHub address and those of its settings you have changed; your keys
+are left out, being this computer's.
+
+Whoever has it copies it and presses **Paste a code**: the code is read from what they copied last (a whole message is
+fine: the words and line breaks round the code are passed over), and the page says what using it would do, changing
+nothing yet:
+
+* how many of the mods in it are installed here;
+* **needed for these settings, and not installed here**: the mods it changes that this game has not got, each with a
+  **Get** button that opens that mod's GitHub page (only a plain `owner/name` address is ever opened);
+* also in the game it was made in, as installed: mods it has, unchanged, that this game has not got (not needed);
+* mods made with other versions than here (a setting your version has not got is left out).
+
+**Use it** keeps your own settings first as a set (named "Mine" and the time, under Sets of settings, to put back with
+one click), then sets each mod in the code that is installed here as the code has it, its other settings as installed.
+Mods the code has not got are left as they are. **Forget it** changes nothing. Whatever is in a code is only ever read
+as settings' values, each kept within its own limits; a value a setting cannot take is passed over. Keystone's own
+settings (its key, looking online) are never in a code.
