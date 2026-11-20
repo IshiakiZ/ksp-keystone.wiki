@@ -23,7 +23,7 @@ outside the mod is wrapped, while measuring is switched on, in a stopwatch.
   mod's figure, and the whole of it, times the calls a frame, is shown as what the measuring itself costs.
 * Figures are averages over the last three seconds (180 frames), with the worst single frame.
 
-The wrapping is done with the Harmony mod, by Keystone's companion `KeystoneHarmony.dll`, which the game
+The wrapping is done with the Harmony mod, by Keystone's companion `KeystoneCosts.dll`, which the game
 loads only where Harmony (HarmonyKSP) is installed: Keystone itself never needs Harmony, and the page says
 so where it is missing. Nothing is wrapped until the player switches measuring on, and switching it off,
 or closing the window, takes every wrapper away again.
