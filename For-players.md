@@ -31,7 +31,16 @@ The window opens on a list of every mod installed in the game.
   versions of the game; that is a warning, not a fault), and, if you allow looking online, `newer: ...`.
 * **Search** with the box at the top (names, makers, descriptions, folders, and every setting of Keystone's mods by its name or what it says when pointed at: "shadow" finds the settings that have to do with shadows, and the list shows which), or show only the mods **with
   settings**. The line under the box is the game itself and its expansions.
-* **Click a mod for its page.** For the mods with settings, their settings: hold the pointer over one to
+* **By tag** (after 0.11.1, not yet released), beside that line if you use CKAN: the list in CKAN's own categories, the
+  tags it gives each mod (graphics, parts, physics, planets and so on). Each is a heading with the number of mods under
+  it; click one to shut it or open it. A mod with several tags is under each of them. The tags that say what a mod is
+  made of and not what it is about (plugins, configs, libraries) come last, and are shut until you open them; mods CKAN
+  did not install are under "No tags" at the end (Keystone's own have theirs all the same). The search finds tags too:
+  `#` and a tag, or its first letters, shows the mods with that tag alone (`#graphics`, `#planet`). Each mod's page has
+  its tags as buttons, each with how many mods have it: click one for those mods. How you leave the list is kept.
+* **Click a mod for its page.** For the mods with settings, their settings (the choices' buttons in as many columns as
+  the window has room for, and more or fewer as it is made wider or narrower: after 0.11.1, not yet released; until then
+  a window made narrower cut them off at its right edge): hold the pointer over one to
   read what it does at the foot of the window; drag a slider or type a number; click a colour to choose one
   on a gradient; click a key and press the key you want (Esc leaves it as it was, Backspace takes it off).
   `Defaults` puts a page back as installed. For every mod, under that: who made it, its licence, buttons for
@@ -40,7 +49,7 @@ The window opens on a list of every mod installed in the game.
   folders and libraries. `<` and `>` go to the mod before and after it in the list.
 
 What is known of a mod comes from the mod itself and from your computer only: what CKAN wrote down when it
-installed it (if you use CKAN, its registry is in the game's `CKAN` folder), the mod's `.version` file (the
+installed it, its tags too (if you use CKAN, its registry is in the game's `CKAN` folder), the mod's `.version` file (the
 form KSP-AVC reads), and its libraries. A mod that has none of these is shown with its folder's name.
 
 A mod that is not one of Keystone's cannot be switched off from inside the game: the game loads every mod
@@ -54,8 +63,18 @@ window is open and no more than once a day for each mod, Keystone asks each mod'
 newest version, one request at a time: the copy of its `.version` file its makers keep online (the address
 in its `.version` file or in CKAN's record), and its latest release on GitHub, whose notes are shown on its
 page. Nothing about you is sent with these requests; the sites see that this computer asked, as with any
-web page. What is learnt is kept in `GameData/Keystone/PluginData/online.json`. Nothing is ever downloaded
-or installed: to update a mod, use CKAN or its page. `Look now` asks again (at most every ten minutes).
+web page. What is learnt is kept in `GameData/Keystone/PluginData/online.json`. `Look now` asks again (at
+most every ten minutes).
+
+A mod with a newer release on its own GitHub page gets an **Update to ...** button on its page. Pressed, it
+fetches that release from the mod's GitHub page and nowhere else, checks that it holds only that mod's own
+folders, and puts them in place of the old ones: on Windows when you close the game (the game holds a mod's
+library while it runs), elsewhere at once; either way the new version is used from the next start. The old
+folders are kept in `Keystone/Replaced` beside GameData, and what they kept in their PluginData (your
+settings) is carried over. Nothing is downloaded unless you press it. **Update all** (after 0.11.1, not yet
+released), under the head of the list whenever there are such mods, does the same for every one of them, one
+after another, and says what it did; one that fails is left as it was and the rest go on. A mod CKAN
+installed is left to CKAN, which keeps a record of every file it put in.
 
 ## What each mod costs
 

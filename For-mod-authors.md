@@ -32,7 +32,10 @@ The window opens on a list of every mod installed. Yours is in the first part, w
   (`mod.Changes`).
 * **its page**: your settings and `Panel`, and under them what the list knows of the mod: from CKAN's
   record, your `.version` file, your library. Ship a `.version` file (KSP-AVC's form) with a `URL` for its
-  copy online and a `GITHUB` block, and players who allow it see when a newer version is out.
+  copy online and a `GITHUB` block, and players who allow it see when a newer version is out. The tags in your
+  mod's `.netkan` file decide which headings it is under when the list is shown by tag (after 0.11.1, not yet released;
+  for mods CKAN installed). [CKAN's page of them](https://github.com/KSP-CKAN/CKAN/wiki/Suggested-Tags) says what each
+  is for; one that is not on that page is a heading too, as you write it.
 
 ## Keys
 

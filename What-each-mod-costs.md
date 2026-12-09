@@ -28,6 +28,16 @@ loads only where Harmony (HarmonyKSP) is installed: Keystone itself never needs 
 so where it is missing. Nothing is wrapped until the player switches measuring on, and switching it off,
 or closing the window, takes every wrapper away again.
 
+**It could end the game on Windows** (until 2026-11-30; mended after 0.11.1, not yet released). Mods keep calls to
+each other in static fields, and the meter times the methods it finds there. Some of the calls kept there lead to
+methods made while the game runs, which stand in no library's table of methods and so have no number in it. There are
+two kinds: the short ways to a private field that Harmony makes (Smooth Running and Warm Start keep some), and the
+calls into a mod's own native library (Volumetric Explosions keeps five). Asked for the code of such a method, as the
+meter asks of each one first, Mono reads the table one row before its first, and its own check of that stops the game
+on the spot, with nothing in the log (found in the memory dumps of two such ends: `method_body_object_construct`, row
+-1; which calls they are, by having the meter name them). Now a method with no number in its library's table is not
+asked: the meter was turned on again in the two situations in which it had ended the game, and measured in both.
+
 ## What it leaves out
 
 * **Other threads.** Only the main thread is timed. A mod that does its heavy work on threads of its own

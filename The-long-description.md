@@ -21,8 +21,8 @@ For Kerbal Space Program 1.12.x.
   elsewhere (the key can be changed on Keystone's page), in every scene. It opens on the list of mods:
   Keystone's mods with a switch each, then every other mod in GameData, with its version, what it is, and
   marks for a missing dependency, a library that did not load, or a game version it was not made for.
-  Search it, or show only the mods with settings. Click a mod for its page: settings, who made it, its
-  addresses, what it needs and what needs it.
+  Search it, show only the mods with settings, or (after 0.11.1, not yet released) show it by CKAN's tags. Click a mod
+  for its page: settings, who made it, its addresses, what it needs and what needs it.
 * **What each mod costs:** a page that times every mod's work on the game's main thread while you have it
   switched on (it needs the Harmony mod), and shows what each loaded from its folder.
 * **Newer versions** can be looked for online, off until you switch it on: a few plain requests a day, to
