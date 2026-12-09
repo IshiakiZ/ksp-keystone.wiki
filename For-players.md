@@ -61,8 +61,9 @@ and start the game again.
 At the foot of the list: **Look for newer versions online**, off as installed. Switched on, while the
 window is open and no more than once a day for each mod, Keystone asks each mod's own address for its
 newest version, one request at a time: the copy of its `.version` file its makers keep online (the address
-in its `.version` file or in CKAN's record), and its latest release on GitHub, whose notes are shown on its
-page. Nothing about you is sent with these requests; the sites see that this computer asked, as with any
+in its `.version` file or in CKAN's record), and its releases on GitHub. What is new in a release is said on its
+page in a few words, as its makers put them, with **Details** to read the rest on GitHub (after 0.12.0, not yet
+released; until then the first lines of its notes stood there). Nothing about you is sent with these requests; the sites see that this computer asked, as with any
 web page. What is learnt is kept in `GameData/Keystone/PluginData/online.json`. `Look now` asks again (at
 most every ten minutes).
 
@@ -75,6 +76,12 @@ settings) is carried over. Nothing is downloaded unless you press it. **Update a
 released), under the head of the list whenever there are such mods, does the same for every one of them, one
 after another, and says what it did; one that fails is left as it was and the rest go on. A mod CKAN
 installed is left to CKAN, which keeps a record of every file it put in.
+
+**Pre-releases** (after 0.12.0, not yet released): a newer release that its makers marked a pre-release on GitHub, a
+test version put out before its release, is shown in the list as `pre-release: ...` and on the mod's page with what is
+new in it. It is offered there only: **Try the pre-release** first says that it is a test version and may have bugs, and
+only then **Update to the pre-release** fetches it and puts it in, as **Update** does (the version you had is kept in
+`Keystone/Replaced`). **Update all** leaves pre-releases out, and a mod CKAN installed gets none from Keystone.
 
 ## What each mod costs
 
