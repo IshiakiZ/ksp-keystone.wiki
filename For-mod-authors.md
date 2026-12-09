@@ -35,8 +35,9 @@ The window opens on a list of every mod installed. Yours is in the first part, w
   copy online and a `GITHUB` block, and players who allow it see when a newer version is out. A release you mark a
   pre-release on GitHub is offered as one (after 0.12.0, not yet released): on your page only, after the player has
   been told it may have bugs, and never by **Update all**. What is new in a release is said in a few words on your
-  page and in the list: write them in its notes on GitHub as a line `<!-- keystone: Smoke that rolls over the pad -->`,
-  which GitHub's page does not show (Keystones before 0.13.0 show it as a line of the notes: put it last). Without
+  page and in the list: write them in its notes on GitHub as a line of its own, `<!-- keystone: Smoke that rolls over the pad -->`,
+  which GitHub's page does not show, and put it last (Keystones before 0.13.0 show it as a line of the notes; of
+  several such lines the last is used, so an example in a sentence above it is not taken). Without
   it, the release's title is used if it says more than your mod's name and version, else only a **Details** link to
   the release. The tags in your
   mod's `.netkan` file decide which headings it is under when the list is shown by tag (after 0.11.1, not yet released;
